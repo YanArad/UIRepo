@@ -1,0 +1,82 @@
+/* Dark Mode Toggle Styles */
+
+.toggleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+  position: relative;
+}
+
+/* Visually hide native checkbox */
+.toggleInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Keyboard focus indicator */
+.toggleInput:focus-visible + .toggleSlider {
+  outline: 2px solid #005fcc;
+  outline-offset: 2px;
+}
+
+/* Slider track */
+.toggleSlider {
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  background-color: #ccc;
+  border-radius: 13px;
+  transition: background-color 0.3s ease-in-out;
+  position: relative;
+}
+
+/* Slider knob */
+.toggleSlider::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Dark mode active state */
+.toggleInput:checked + .toggleSlider {
+  background-color: #4a4a6a;
+}
+
+.toggleInput:checked + .toggleSlider::after {
+  transform: translateX(22px);
+}
+
+/* Sun/Moon icon */
+.icon {
+  font-size: 1.2rem;
+  transition: opacity 0.3s ease-in-out;
+  user-select: none;
+}
+
+/* -----------------------------------------------
+   Global theme variables (apply to :root via App)
+----------------------------------------------- */
+:global([data-theme='light']) {
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+}
+
+:global([data-theme='dark']) {
+  --bg-color: #1e1e2e;
+  --text-color: #e0e0e0;
+}
